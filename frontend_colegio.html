@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Colegio Provincial - Demo</title>
+  <style>
+    /* RESET minimal */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html,body { height:100%; font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif; background:#f5f5f6; color:#222; }
+    a { color:inherit; text-decoration:none; }
+    img { max-width:100%; display:block; }
+
+    /* THEME COLORS */
+    :root{
+      --orange:#ff6f2d;
+      --orange-dark:#e0581e;
+      --blue:#23a8ff;
+      --muted:#f0efef;
+      --card-bg:#fff;
+      --accent:#ffd166;
+      --radius:14px;
+      --shadow: 0 6px 20px rgba(20,20,30,0.08);
+    }
+
+    /* LAYOUT */
+    .container { max-width:1200px; margin:28px auto; padding:24px; }
+    header.hero {
+      display:flex; align-items:center; gap:20px; padding:18px; border-radius:12px;
+      background: linear-gradient(90deg,var(--muted), #ffffff);
+      box-shadow: var(--shadow);
+    }
+    .logo {
+      width:88px; height:88px; border-radius:16px; background:linear-gradient(135deg,var(--orange), var(--blue));
+      display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:28px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+    }
+    .brand { flex:1; }
+    .brand h1 { color:var(--orange-dark); font-size:28px; letter-spacing:0.6px; }
+    .brand p { color:var(--blue); font-weight:700; margin-top:6px; }
+    .top-actions { display:flex; gap:10px; align-items:center; }
+
+    .btn {
+      display:inline-block;padding:10px 16px;border-radius:999px;background:var(--blue);color:white;font-weight:600;
+      box-shadow: 0 6px 14px rgba(35,168,255,0.18); border:none; cursor:pointer;
+    }
+    .btn.alt { background:transparent;color:var(--orange-dark); border:2px solid var(--orange); box-shadow:none; }
+
+    /* NAV / SECTIONS */
+    nav.main-nav { margin:18px 0; display:flex; gap:12px; flex-wrap:wrap; }
+    nav.main-nav a { padding:10px 14px; background:var(--card-bg); border-radius:12px; box-shadow:var(--shadow); color:#333; font-weight:600; }
+    .grid { display:grid; gap:18px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-top:10px; }
+
+    /* CARDS */
+    .card { background:var(--card-bg); border-radius:var(--radius); padding:18px; box-shadow:var(--shadow); }
+    .big-card { padding:28px; display:flex; gap:18px; align-items:center; flex-wrap:wrap; }
+
+    /* hero banner */
+    .banner { width:100%; border-radius:12px; overflow:hidden; display:flex; align-items:center;
+      background:linear-gradient(90deg, rgba(255,111,45,0.12), rgba(35,168,255,0.06)); padding:22px;
+    }
+    .banner .title { flex:1; }
+    .banner h2 { color:var(--orange-dark); font-size:26px; margin-bottom:4px; }
+    .banner p { color:#444; font-weight:600; }
+
+    /* forms */
+    form { display:flex; flex-direction:column; gap:10px; }
+    .input { display:block; padding:12px 14px; border-radius:999px; border:1px solid #e6e6e9; background:#fbfbfb; font-size:15px; }
+    .input:focus { outline: none; box-shadow: 0 6px 16px rgba(35,168,255,0.12); border-color:var(--blue); }
+    .small { font-size:13px; color:#666; }
+
+    /* icons square */
+    .icon-square { width:92px; height:92px; border-radius:12px; display:flex;align-items:center;justify-content:center; background:linear-gradient(135deg,var(--orange),var(--blue)); color:#fff; font-size:34px; }
+    .center { text-align:center; }
+
+    /* footer bar */
+    footer.bar { margin-top:22px; padding:12px 18px; border-radius:8px; background:linear-gradient(90deg,#ffd9c0,#ffd4b3); display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    footer .left { display:flex; gap:12px; align-items:center; }
+
+    /* table */
+    table { width:100%; border-collapse:collapse; }
+    table th, table td { text-align:left; padding:10px 12px; border-bottom:1px solid #efefef; }
+    table th { color:#666; font-weight:700; font-size:14px; }
+
+    /* responsive tweaks */
+    @media (max-width:760px){
+      header.hero { flex-direction:column; align-items:flex-start; gap:12px; }
+      .icon-square { width:72px;height:72px;font-size:28px; }
+    }
+
+    /* subtle utilities */
+    .muted { color:#666; font-size:13px; }
+    .pill { padding:6px 10px; border-radius:999px; background:#f2f2f2; font-weight:700; display:inline-block; }
+    .gutter { height:18px; }
+    .actions { display:flex; gap:8px; align-items:center; }
+    .hidden { display:none !important; }
+  </style>
+</head>
+<body>
+  <div class="container" id="app">
+    <!-- HEADER / BANNER -->
+    <header class="hero card">
+      <div class="logo" aria-hidden>CPG</div>
+      <div class="brand">
+        <h1>COLEGIO PROVINCIAL</h1>
+        <p>Dr. Ernesto Guevara</p>
+        <div class="muted small">Plataforma de gestión educativa — Demo</div>
+      </div>
+      <div class="top-actions">
+        <button class="btn" id="btn-entrar">Iniciar Sesión</button>
+        <button class="btn alt" id="btn-registrar">Crear Cuenta</button>
+      </div>
+    </header>
+
+    <!-- NAV -->
+    <nav class="main-nav" role="navigation" aria-label="Navegación principal">
+      <a href="#/portada">Portada</a>
+      <a href="#/inicio">Inicio</a>
+      <a href="#/alumno">Alumno</a>
+      <a href="#/docente">Docente</a>
+      <a href="#/admin">Administración</a>
+      <a href="#/comunicados">Comunicados</a>
+    </nav>
+
+    <main id="view">
+      <!-- Vistas se inyectan por JS via hash routing -->
+    </main>
+
+    <div class="gutter"></div>
+
+    <footer class="bar">
+      <div class="left">
+        <div class="logo" style="width:54px;height:54px;font-size:18px">AC</div>
+        <div>
+          <div style="font-weight:700">Acerbyte</div>
+          <div class="small">cpdeguevara.sec@tdf.edu.ar</div>
+        </div>
+      </div>
+      <div class="muted">Colegio Provincial Dr. Ernesto Guevara — Demo © <span id="year"></span></div>
+    </footer>
+  </div>
+
+  <script>
+    /**************************************************
+     * Simulación de base de datos en localStorage
+     * Basado en tus tablas: usuarios, materias, notas
+     **************************************************/
+    const seed = () => {
+      if (!localStorage.getItem('seeded')) {
+        const materias = [
+          { id:1, nombre:'Hardware 4' },{ id:2, nombre:'Autogestión' },{ id:3, nombre:'Redes 3' },
+          { id:4, nombre:'Asistencia 2' },{ id:5, nombre:'Prácticas Profesionalizantes 2' },
+          { id:6, nombre:'Matemática 4' },{ id:7, nombre:'Inglés Técnico' },{ id:8, nombre:'Programación 4' },
+          { id:9, nombre:'Marco Jurídico y Derecho del Trabajo' },{ id:10, nombre:'EDI – Ciudad Inteligente' },
+          { id:11, nombre:'Taller de Orientación Vocacional' }
+        ];
+        const usuarios = [
+          { id:1, nombre:'Mirko Rodríguez', correo:'mirko@colegio.local', contrasena:'1234', rol:'estudiante' },
+          // ejemplo docente y admin
+          { id:2, nombre:'Ana Gómez', correo:'ana@colegio.local', contrasena:'docente', rol:'docente' },
+          { id:3, nombre:'Admin Demo', correo:'admin@colegio.local', contrasena:'admin', rol:'administrador' }
+        ];
+        const notas = [
+          { id:1, id_usuario:1, id_materia:1, nota_final:7.00 },
+          { id:2, id_usuario:1, id_materia:2, nota_final:8.00 },
+          { id:3, id_usuario:1, id_materia:3, nota_final:8.00 },
+          // ... (usé solo algunas para demo)
+        ];
+        localStorage.setItem('materias', JSON.stringify(materias));
+        localStorage.setItem('usuarios', JSON.stringify(usuarios));
+        localStorage.setItem('notas', JSON.stringify(notas));
+        localStorage.setItem('comunicados', JSON.stringify([
+          { id:1, title:'Inicio de clases', body:'Las clases comienzan el 1 de marzo. Traer útiles.', date:'2025-03-01' },
+          { id:2, title:'Reunión de padres', body:'Reunión general el miércoles 10/03 a las 18:00.', date:'2025-03-08' }
+        ]));
+        localStorage.setItem('seeded', '1');
+      }
+    };
+
+    // Funciones de acceso (simples)
+    const db = {
+      usuarios: () => JSON.parse(localStorage.getItem('usuarios')||'[]'),
+      materias: () => JSON.parse(localStorage.getItem('materias')||'[]'),
+      notas: () => JSON.parse(localStorage.getItem('notas')||'[]'),
+      comunicados: () => JSON.parse(localStorage.getItem('comunicados')||'[]'),
+      saveUsuarios(u){ localStorage.setItem('usuarios', JSON.stringify(u)); },
+      saveNotas(n){ localStorage.setItem('notas', JSON.stringify(n)); },
+      saveComunicados(c){ localStorage.setItem('comunicados', JSON.stringify(c)); }
+    };
+
+    // Auth (simulado)
+    const auth = {
+      login(correo, pass){
+        const u = db.usuarios().find(x => x.correo === correo && x.contrasena === pass);
+        if (u) { localStorage.setItem('currentUser', JSON.stringify(u)); return u; }
+        return null;
+      },
+      logout(){ localStorage.removeItem('currentUser'); },
+      current(){ return JSON.parse(localStorage.getItem('currentUser')||'null'); }
+    };
+
+    /* ---------- RENDER VIEWS ---------- */
+    const root = document.getElementById('view');
+    const yearSpan = document.getElementById('year'); yearSpan.textContent = new Date().getFullYear();
+
+    function renderPortada(){
+      root.innerHTML = `
+        <section class="card banner">
+          <div class="title">
+            <h2>Bienvenido al Colegio Provincial</h2>
+            <p>Plataforma de gestión académica — comunicación, notas, asistencia y administración.</p>
+            <div style="margin-top:12px;">
+              <a href="#/registro" class="btn" style="margin-right:8px">Regístrate</a>
+              <a href="#/login" class="btn alt">Iniciar Sesión</a>
+            </div>
+          </div>
+          <div style="width:320px;">
+            <div class="card big-card" style="background:linear-gradient(135deg,#fff7f0,#fff);">
+              <div style="flex:1">
+                <strong>Ubicación</strong>
+                <div class="muted small">Río Grande, Tierra del Fuego</div>
+                <div style="height:10px"></div>
+                <div class="muted small">Correo: cpdeguevara.sec@tdf.edu.ar</div>
+              </div>
+              <div style="width:110px;">
+                <div class="icon-square" aria-hidden>📍</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="gutter"></div>
+
+        <section>
+          <h3 style="margin-bottom:10px">Secciones destacadas</h3>
+          <div class="grid">
+            <div class="card center">
+              <div class="icon-square">📚</div>
+              <div style="height:8px"></div>
+              <div><strong>Mis Cursos</strong></div>
+            </div>
+            <div class="card center">
+              <div class="icon-square">📝</div>
+              <div style="height:8px"></div>
+              <div><strong>Carga de Notas</strong></div>
+            </div>
+            <div class="card center">
+              <div class="icon-square">✅</div>
+              <div style="height:8px"></div>
+              <div><strong>Asistencia</strong></div>
+            </div>
+            <div class="card center">
+              <div class="icon-square">📣</div>
+              <div style="height:8px"></div>
+              <div><strong>Comunicados</strong></div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderLogin(){
+      root.innerHTML = `
+        <section class="card" aria-labelledby="loginTitle">
+          <h2 id="loginTitle">Iniciar Sesión</h2>
+          <p class="muted">Ingresa tus credenciales</p>
+          <form id="loginForm" style="max-width:520px;margin-top:12px">
+            <input class="input" id="li-email" placeholder="Correo electrónico" type="email" required />
+            <input class="input" id="li-pass" placeholder="Contraseña" type="password" required />
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <button class="btn" type="submit">Iniciar Sesión</button>
+              <a class="btn alt" href="#/registro">Crear cuenta</a>
+            </div>
+            <div id="loginMsg" class="muted small" style="margin-top:8px"></div>
+          </form>
+        </section>
+      `;
+
+      document.getElementById('loginForm').onsubmit = (e) => {
+        e.preventDefault();
+        const email = document.getElementById('li-email').value.trim();
+        const pass = document.getElementById('li-pass').value.trim();
+        const user = auth.login(email, pass);
+        const msg = document.getElementById('loginMsg');
+        if (user) {
+          msg.textContent = `Bienvenido/a, ${user.nombre} — redirigiendo...`;
+          setTimeout(() => {
+            // redirigir por rol
+            if (user.rol === 'estudiante') location.hash = '#/alumno';
+            else if (user.rol === 'docente') location.hash = '#/docente';
+            else location.hash = '#/admin';
+          }, 700);
+        } else {
+          msg.textContent = 'Credenciales incorrectas. Revisa el correo o contraseña.';
+        }
+      };
+    }
+
+    function renderRegistro(){
+      root.innerHTML = `
+        <section class="card">
+          <h2>Crear Cuenta</h2>
+          <p class="muted">Completa el formulario para registrarte en la plataforma</p>
+          <form id="regForm" style="max-width:600px; margin-top:12px;">
+            <input class="input" id="r-nombre" placeholder="Nombre completo" required />
+            <input class="input" id="r-correo" placeholder="Correo electrónico" type="email" required />
+            <input class="input" id="r-pass" placeholder="Contraseña" type="password" required />
+            <label class="small" style="margin-top:6px">Rol</label>
+            <select id="r-rol" class="input">
+              <option value="estudiante">Estudiante</option>
+              <option value="docente">Docente</option>
+            </select>
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <button class="btn" type="submit">Registrarme</button>
+              <a class="btn alt" href="#/login">Ir a Iniciar Sesión</a>
+            </div>
+            <div id="regMsg" class="muted small" style="margin-top:8px"></div>
+          </form>
+        </section>
+      `;
+      document.getElementById('regForm').onsubmit = (e) => {
+        e.preventDefault();
+        const nombre = document.getElementById('r-nombre').value.trim();
+        const correo = document.getElementById('r-correo').value.trim();
+        const pass = document.getElementById('r-pass').value.trim();
+        const rol = document.getElementById('r-rol').value;
+        const usuarios = db.usuarios();
+        if (usuarios.find(u => u.correo === correo)) {
+          document.getElementById('regMsg').textContent = 'Ya existe una cuenta con ese correo.';
+          return;
+        }
+        const id = usuarios.length ? Math.max(...usuarios.map(u=>u.id))+1 : 1;
+        usuarios.push({ id, nombre, correo, contrasena:pass, rol });
+        db.saveUsuarios(usuarios);
+        document.getElementById('regMsg').textContent = 'Registro exitoso. Ya puedes iniciar sesión.';
+        setTimeout(()=> location.hash = '#/login', 900);
+      };
+    }
+
+    function renderComunicados(){
+      const list = db.comunicados();
+      root.innerHTML = `
+        <section class="card">
+          <h2>Comunicados</h2>
+          <p class="muted">Últimas noticias y anuncios</p>
+          <div style="margin-top:12px">
+            ${list.map(c => `
+              <article class="card" style="margin-bottom:10px;">
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                  <div>
+                    <strong>${c.title}</strong>
+                    <div class="muted small">${c.date}</div>
+                  </div>
+                  <div class="pill">Comunicado</div>
+                </div>
+                <div style="margin-top:8px" class="muted">${c.body}</div>
+              </article>
+            `).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    /* ---------- PANELS SEGUN ROL ---------- */
+    function renderAlumno(){
+      const user = auth.current();
+      if (!user || user.rol !== 'estudiante') { root.innerHTML = `<div class="card"><p class="muted">Acceso no autorizado. Por favor <a href="#/login">inicia sesión</a>.</p></div>`; return; }
+      const materias = db.materias();
+      const notas = db.notas().filter(n=>n.id_usuario === user.id);
+      root.innerHTML = `
+        <section>
+          <div style="display:flex;gap:16px;flex-wrap:wrap">
+            <div class="card" style="flex:1;min-width:260px">
+              <h3>Perfil</h3>
+              <div class="muted small">Nombre</div>
+              <div style="font-weight:700;margin-top:6px">${user.nombre}</div>
+              <div class="muted small" style="margin-top:8px">${user.correo}</div>
+              <div style="height:12px"></div>
+              <button class="btn" id="logoutBtn">Cerrar sesión</button>
+            </div>
+
+            <div class="card" style="flex:2;min-width:280px">
+              <h3>Mis Cursos</h3>
+              <div style="height:10px"></div>
+              <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr));">
+                ${materias.slice(0,6).map(m=>`
+                  <div class="card center">
+                    <div style="font-weight:700">${m.nombre}</div>
+                  </div>`).join('')}
+              </div>
+            </div>
+          </div>
+
+          <div style="height:16px"></div>
+
+          <div class="card">
+            <h3>Boletín de Notas</h3>
+            <div style="height:8px"></div>
+            <table>
+              <thead><tr><th>Materia</th><th>Nota final</th></tr></thead>
+              <tbody>
+                ${notas.map(n=>{
+                  const mat = materias.find(m=>m.id===n.id_materia);
+                  return `<tr><td>${mat ? mat.nombre : '—'}</td><td>${n.nota_final ?? '—'}</td></tr>`;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      `;
+
+      document.getElementById('logoutBtn').onclick = () => { auth.logout(); location.hash = '#/portada'; };
+    }
+
+    function renderDocente(){
+      const user = auth.current();
+      if (!user || user.rol !== 'docente') { root.innerHTML = `<div class="card"><p class="muted">Acceso no autorizado. Por favor <a href="#/login">inicia sesión con cuenta docente</a>.</p></div>`; return; }
+      const materias = db.materias();
+      const usuarios = db.usuarios().filter(u => u.rol === 'estudiante');
+      root.innerHTML = `
+        <section>
+          <div style="display:flex;gap:16px;flex-wrap:wrap">
+            <div class="card" style="flex:1;min-width:240px">
+              <h3>Docente: ${user.nombre}</h3>
+              <div class="muted small">Correo: ${user.correo}</div>
+              <div style="height:10px"></div>
+              <button class="btn" id="logoutBtnDoc">Cerrar sesión</button>
+            </div>
+
+            <div class="card" style="flex:2;min-width:300px">
+              <h3>Carga de Notas (simulada)</h3>
+              <form id="form-nota" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+                <select class="input" id="fn-usuario" style="min-width:180px;">
+                  <option value="">Seleccionar estudiante</option>
+                  ${usuarios.map(u=>`<option value="${u.id}">${u.nombre}</option>`).join('')}
+                </select>
+                <select class="input" id="fn-materia" style="min-width:180px;">
+                  <option value="">Seleccionar materia</option>
+                  ${materias.map(m=>`<option value="${m.id_materia ?? m.id}">${m.nombre}</option>`).join('')}
+                </select>
+                <input class="input" id="fn-nota" placeholder="Nota final (0-10)" type="number" min="0" max="10" step="0.1" style="width:120px" />
+                <button class="btn" type="submit">Guardar</button>
+              </form>
+              <div id="fn-msg" class="muted small" style="margin-top:8px"></div>
+            </div>
+          </div>
+
+          <div style="height:12px"></div>
+
+          <div class="card">
+            <h3>Reporte rápido</h3>
+            <p class="muted">Listado general de últimas notas</p>
+            <div style="height:8px"></div>
+            <table>
+              <thead><tr><th>Estudiante</th><th>Materia</th><th>Nota</th></tr></thead>
+              <tbody id="report-body">
+                <!-- llena por JS -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+      `;
+
+      document.getElementById('logoutBtnDoc').onclick = () => { auth.logout(); location.hash = '#/portada'; };
+
+      const refreshReport = () => {
+        const notas = db.notas();
+        const rows = notas.map(n => {
+          const alum = db.usuarios().find(u=>u.id===n.id_usuario);
+          const mat = db.materias().find(m=>m.id_materia===n.id_materia || m.id===n.id_materia);
+          return `<tr><td>${alum ? alum.nombre : '—'}</td><td>${mat ? mat.nombre : '—'}</td><td>${n.nota_final ?? '—'}</td></tr>`;
+        }).join('');
+        document.getElementById('report-body').innerHTML = rows;
+      };
+      refreshReport();
+
+      document.getElementById('form-nota').onsubmit = (e) => {
+        e.preventDefault();
+        const id_usuario = Number(document.getElementById('fn-usuario').value);
+        const id_materia = Number(document.getElementById('fn-materia').value);
+        const nota_final = Number(document.getElementById('fn-nota').value);
+        const msg = document.getElementById('fn-msg');
+        if (!id_usuario || !id_materia || isNaN(nota_final)) {
+          msg.textContent = 'Completa estudiante, materia y nota válida.';
+          return;
+        }
+        const notas = db.notas();
+        const id = notas.length ? Math.max(...notas.map(n=>n.id))+1 : 1;
+        notas.push({ id, id_usuario, id_materia, nota_final });
+        db.saveNotas(notas);
+        msg.textContent = 'Nota guardada correctamente.';
+        setTimeout(()=> { msg.textContent=''; refreshReport(); }, 700);
+      };
+    }
+
+    function renderAdmin(){
+      const user = auth.current();
+      if (!user || user.rol !== 'administrador') { root.innerHTML = `<div class="card"><p class="muted">Acceso no autorizado. Por favor <a href="#/login">inicia sesión como administrador</a>.</p></div>`; return; }
+      const usuarios = db.usuarios();
+      root.innerHTML = `
+        <section>
+          <div class="card">
+            <h3>Panel de Administración</h3>
+            <p class="muted">Gestiona usuarios y revisa reportes generales</p>
+            <div style="height:10px"></div>
+            <div style="display:flex;gap:12px;flex-wrap:wrap">
+              <div style="flex:1;min-width:220px">
+                <strong>Usuarios registrados</strong>
+                <div style="height:8px"></div>
+                <table>
+                  <thead><tr><th>Nombre</th><th>Correo</th><th>Rol</th><th></th></tr></thead>
+                  <tbody id="admin-users">
+                    ${usuarios.map(u=>`<tr data-id="${u.id}"><td>${u.nombre}</td><td>${u.correo}</td><td>${u.rol}</td><td><button data-id="${u.id}" class="btn alt del-user">Eliminar</button></td></tr>`).join('')}
+                  </tbody>
+                </table>
+              </div>
+
+              <div style="flex:1;min-width:260px">
+                <strong>Reportes</strong>
+                <div style="height:8px"></div>
+                <div class="card small muted">Total usuarios: ${usuarios.length}</div>
+                <div style="height:8px"></div>
+                <div class="card small muted">Total materias: ${db.materias().length}</div>
+                <div style="height:8px"></div>
+                <div class="card small muted">Total notas: ${db.notas().length}</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+
+      // eliminar usuario (simulado)
+      document.querySelectorAll('.del-user').forEach(btn=>{
+        btn.onclick = (e) => {
+          const id = Number(e.target.dataset.id);
+          if (!confirm('¿Eliminar usuario? Esta acción es irreversible en demo.')) return;
+          const users = db.usuarios().filter(u=>u.id !== id);
+          db.saveUsuarios(users);
+          renderAdmin(); // refresca
+        };
+      });
+    }
+
+    /* ---------- ROUTER ---------- */
+    function router(){
+      const hash = location.hash.replace('#','') || '/portada';
+      // botones header
+      document.getElementById('btn-entrar').onclick = () => location.hash = '#/login';
+      document.getElementById('btn-registrar').onclick = () => location.hash = '#/registro';
+
+      if (hash.startsWith('/portada') || hash === '/'){
+        renderPortada();
+      } else if (hash.startsWith('/login')){
+        renderLogin();
+      } else if (hash.startsWith('/registro')){
+        renderRegistro();
+      } else if (hash.startsWith('/alumno')){
+        renderAlumno();
+      } else if (hash.startsWith('/docente')){
+        renderDocente();
+      } else if (hash.startsWith('/admin')){
+        renderAdmin();
+      } else if (hash.startsWith('/comunicados')){
+        renderComunicados();
+      } else {
+        root.innerHTML = `<div class="card">Vista no encontrada</div>`;
+      }
+    }
+
+    // init
+    seed();
+    window.addEventListener('hashchange', router);
+    window.addEventListener('load', () => {
+      router();
+      // si ya venía logeado y tiene sesión, puede ser redirigido por rol:
+      const u = auth.current();
+      if (u && (location.hash === '' || location.hash === '#/portada')) {
+        // si quieres que automáticamente vayan al dashboard, descomenta:
+        // location.hash = u.rol === 'estudiante' ? '#/alumno' : (u.rol === 'docente' ? '#/docente' : '#/admin');
+      }
+    });
+  </script>
+</body>
+</html>
